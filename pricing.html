@@ -353,6 +353,37 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
 .ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 18px; font-size: 12px; border-top: 1px solid var(--line); }
 @media (max-width: 900px) { .ft-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } .ft-col:last-child { grid-column: 1 / -1; } .ft-biz em { display: block; } .ft-biz em + em::before { display: none; } }
+/* ---------- 계좌이체 구매 창 ---------- */
+.bk-ov { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(10, 14, 12, .55); overflow-y: auto; }
+.bk-ov[hidden] { display: none; }
+.bk { position: relative; width: min(460px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 28px 26px 24px; }
+.bk-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--sub); cursor: pointer; border-radius: 10px; }
+.bk-x:hover { color: var(--ink); }
+.bk-x svg { width: 26px; height: 26px; }
+.bk h2 { font-size: 21px; letter-spacing: -.02em; padding-right: 44px; }
+.bk .bk-sub { margin-top: 6px; color: var(--sub); font-size: 14px; }
+.bk-acc { margin-top: 18px; padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 4px; }
+.bk-acc .bk-bank { font-size: 13px; color: var(--sub); }
+.bk-acc .bk-no { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bk-acc .bk-no b { font-family: var(--f-mono); font-size: 19px; letter-spacing: .01em; }
+.bk-acc .bk-holder { font-size: 13.5px; color: var(--sub); }
+.bk-copy { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; min-width: 64px; }
+.bk-amt { margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--sub); }
+.bk-amt b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bk form { margin-top: 18px; display: grid; gap: 12px; }
+.bk label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; }
+.bk label small { font-weight: 400; color: var(--sub); }
+.bk input, .bk select { height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; font-weight: 400; width: 100%; }
+.bk input:focus, .bk select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.bk .bk-msg { min-height: 20px; font-size: 13.5px; color: #d64545; }
+.bk button[type="submit"] { width: 100%; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 600; }
+.bk button[type="submit"]:disabled { opacity: .6; cursor: default; }
+.bk-done { text-align: center; padding: 8px 0 4px; }
+.bk-done .bk-ok { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); display: grid; place-items: center; }
+.bk-done .bk-ok svg { width: 28px; height: 28px; }
+.bk-done p { color: var(--sub); font-size: 14.5px; margin-top: 8px; }
+.bk-done .btn { margin-top: 20px; width: 100%; cursor: pointer; font-family: inherit; }
+.js-bank { border: 0; cursor: pointer; font-family: inherit; }
 </style>
 
 </head>
@@ -374,6 +405,7 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
     <symbol id="i-cc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></g></symbol>
     <symbol id="i-gif" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 10H8a1.5 1.5 0 0 0-1.5 1.5v1A1.5 1.5 0 0 0 8 14h1.5v-2M12.5 10v4M15.5 14v-4h2.5M15.5 12h2"/></g></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5L10 8.5Z"/></g></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3.5 20.5h17"/></g></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
   </defs>
 </svg>
@@ -426,7 +458,7 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
           <p class="for">단기 이용 및 필요한 달에만 사용할 사용자 추천</p>
           <div class="price"><b>6,900원</b><span>/ 월</span></div>
           <p class="price-note">언제든 해지할 수 있습니다</p>
-          <span class="btn btn-soon btn-lg" aria-disabled="true">출시 예정</span>
+          <button class="btn btn-primary btn-lg js-bank" type="button" data-plan="month"><svg><use href="#i-bank"/></svg>계좌이체로 구매</button>
           <ul>
             <li class="inherit"><svg><use href="#i-check"/></svg>Pro의 모든 기능</li>
             <li><svg><use href="#i-check"/></svg><span><b>다운로드 개수</b> 제한 없음</span></li>
@@ -440,7 +472,7 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
           <p class="for">모든 기능을 제약 없이 이용할 추천 플랜</p>
           <div class="price"><b>24,900원</b><span>/ 년</span></div>
           <p class="price-note">70% 할인 · 월 약 2,075원</p>
-          <span class="btn btn-soon btn-lg" aria-disabled="true">출시 예정</span>
+          <button class="btn btn-primary btn-lg js-bank" type="button" data-plan="year"><svg><use href="#i-bank"/></svg>계좌이체로 구매</button>
           <ul>
             <li class="inherit"><svg><use href="#i-check"/></svg>무료 플랜의 모든 기능 포함</li>
             <li><svg><use href="#i-check"/></svg><span><b>다운로드 개수</b> 제한 없음</span></li>
@@ -459,7 +491,7 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
           <p class="for">추가 결제 없이 평생 이용할 사용자 추천</p>
           <div class="price"><b>49,000원</b><span>/ 영구</span></div>
           <p class="price-note">한 번만 결제 · 업데이트 포함</p>
-          <span class="btn btn-soon btn-lg" aria-disabled="true">출시 예정</span>
+          <button class="btn btn-primary btn-lg js-bank" type="button" data-plan="life"><svg><use href="#i-bank"/></svg>계좌이체로 구매</button>
           <ul>
             <li class="inherit"><svg><use href="#i-check"/></svg>Pro의 모든 기능</li>
             <li><svg><use href="#i-check"/></svg>자동 결제 없음</li>
@@ -467,7 +499,7 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
           </ul>
         </div>
       </div>
-      <div class="paynote"><svg><use href="#i-shield"/></svg><div>결제 기능을 준비하고 있습니다. 출시 후에는 카드와 간편결제로 결제할 수 있으며, 구독은 언제든 해지할 수 있습니다. 현재는 모든 기능을 무료로 이용할 수 있습니다. 가격은 지역에 따라 결제 화면에서 다르게 표시될 수 있습니다.</div></div>
+      <div class="paynote"><svg><use href="#i-shield"/></svg><div>카드 · 간편결제는 준비 중입니다. 지금은 <b>계좌이체</b>로 구매할 수 있으며, 입금이 확인되면 가입한 계정에 바로 적용됩니다. 계좌이체는 자동 결제가 없어서, 월간은 1개월(30일) 이용권으로 적용됩니다. 결제 후 7일 이내에는 전액 환불해 드립니다.</div></div>
       <p class="buy-links">구매 전에 확인해 주세요<span><a href="legal.html#terms">이용약관</a><a href="legal.html#privacy">개인정보 처리방침</a><a href="legal.html#refund">환불 및 취소 규정</a><a href="legal.html#copyright">저작권 보호 정책</a></span></p>
     </div>
   </section>
@@ -563,6 +595,94 @@ button.lang { font: inherit; font-size: 14px; background: none; cursor: pointer;
   b.addEventListener("click", function (e) { e.stopPropagation(); s(m.hidden); });
   document.addEventListener("click", function (e) { if (!d.contains(e.target)) s(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") s(false); });
+})();
+</script>
+<!-- 계좌이체 구매 창 -->
+<div class="bk-ov" id="bk-ov" hidden>
+  <div class="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <button class="bk-x" type="button" id="bk-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div id="bk-form-view">
+      <h2 id="bk-title">계좌이체로 구매</h2>
+      <p class="bk-sub">아래 계좌로 입금한 뒤, 입금 신청을 남겨 주세요.</p>
+      <div class="bk-acc">
+        <span class="bk-bank">국민은행</span>
+        <div class="bk-no"><b>207301-04-141417</b><button class="bk-copy" type="button" id="bk-copy">복사</button></div>
+        <span class="bk-holder">예금주 케이넥스엠 주식회사</span>
+      </div>
+      <div class="bk-amt"><span id="bk-plan-name">Pro 1년</span><b id="bk-amount">24,900원</b></div>
+      <form id="bk-form" novalidate>
+        <label>요금제
+          <select id="bk-plan">
+            <option value="month">1개월 (30일) · 6,900원</option>
+            <option value="year">Pro 1년 · 24,900원</option>
+            <option value="life">영구 라이선스 · 49,000원</option>
+          </select>
+        </label>
+        <label>입금자 이름<input id="bk-name" type="text" maxlength="30" autocomplete="name" placeholder="통장에 찍히는 이름"></label>
+        <label>가입한 이메일 또는 회원 번호 <small>앱 [설정 → 계정]에서 확인</small><input id="bk-account" type="text" maxlength="120" autocomplete="email" placeholder="예: name@gmail.com 또는 DK000123"></label>
+        <label>연락처 <small>선택 · 확인이 필요할 때만 연락드립니다</small><input id="bk-phone" type="tel" maxlength="30" autocomplete="tel" placeholder="010-0000-0000"></label>
+        <p class="bk-msg" id="bk-msg"></p>
+        <button class="btn btn-primary btn-lg" type="submit" id="bk-send">입금 신청</button>
+      </form>
+    </div>
+    <div class="bk-done" id="bk-done-view" hidden>
+      <div class="bk-ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 style="padding-right:0">입금 신청이 접수되었습니다</h2>
+      <p id="bk-done-text"></p>
+      <p>입금이 확인되면 가입한 계정에 바로 적용됩니다. 보통 하루 안에 처리되며, 궁금한 점은 <a href="mailto:info@knexm.com">info@knexm.com</a>으로 문의해 주세요.</p>
+      <button class="btn btn-ghost btn-lg" type="button" id="bk-close">확인</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var PLANS = { month: ["1개월 (30일)", 6900], year: ["Pro 1년", 24900], life: ["영구 라이선스", 49000] };
+  var API = "https://downkit.web.app/api/bank_request";
+  var ov = document.getElementById("bk-ov"), sel = document.getElementById("bk-plan"), msg = document.getElementById("bk-msg");
+  var send = document.getElementById("bk-send"), last = null;
+  function won(n) { return n.toLocaleString("ko-KR") + "원"; }
+  function showPlan() { var p = PLANS[sel.value]; document.getElementById("bk-plan-name").textContent = p[0]; document.getElementById("bk-amount").textContent = won(p[1]); }
+  function open(plan) {
+    sel.value = plan; showPlan(); msg.textContent = "";
+    document.getElementById("bk-form-view").hidden = false; document.getElementById("bk-done-view").hidden = true;
+    ov.hidden = false; document.body.style.overflow = "hidden";
+    setTimeout(function () { document.getElementById("bk-name").focus(); }, 30);
+  }
+  function close() { ov.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
+  document.querySelectorAll(".js-bank").forEach(function (b) { b.addEventListener("click", function () { last = b; open(b.dataset.plan); }); });
+  sel.addEventListener("change", showPlan);
+  document.getElementById("bk-x").addEventListener("click", close);
+  document.getElementById("bk-close").addEventListener("click", close);
+  ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) close(); });
+  document.getElementById("bk-copy").addEventListener("click", function () {
+    var b = this, t = "207301-04-141417";
+    function done() { b.textContent = "복사됨"; setTimeout(function () { b.textContent = "복사"; }, 1500); }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+  });
+  document.getElementById("bk-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("bk-name").value.trim();
+    var account = document.getElementById("bk-account").value.trim().replace(/\s+/g, "");
+    var phone = document.getElementById("bk-phone").value.trim();
+    if (!name) { msg.textContent = "입금자 이름을 적어 주세요."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(account) && !/^DK\d{6,}$/i.test(account)) { msg.textContent = "가입한 이메일 또는 회원 번호(DK로 시작)를 정확히 적어 주세요."; return; }
+    msg.textContent = ""; send.disabled = true; send.textContent = "보내는 중…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: sel.value, name: name, account: account, phone: phone }) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (!j.ok) {
+          msg.textContent = j.error === "bank_many" ? "오늘은 신청을 더 받을 수 없습니다. 내일 다시 시도하거나 메일로 문의해 주세요." : "신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.";
+          return;
+        }
+        var p = PLANS[sel.value];
+        document.getElementById("bk-done-text").textContent = name + " 님 · " + p[0] + " · " + won(p[1]);
+        document.getElementById("bk-form-view").hidden = true; document.getElementById("bk-done-view").hidden = false;
+        document.getElementById("bk-form").reset();
+      })
+      .catch(function () { msg.textContent = "인터넷 연결을 확인한 뒤 다시 시도해 주세요."; })
+      .then(function () { send.disabled = false; send.textContent = "입금 신청"; });
+  });
 })();
 </script>
 </body>
