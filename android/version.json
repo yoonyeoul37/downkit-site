@@ -1,0 +1,13 @@
+{
+  "version": "1.0.1",
+  "build": 2,
+  "url": "https://downkit.net/DownKit.apk",
+  "apks": {
+    "arm64-v8a": "https://downkit.net/DownKit.apk",
+    "armeabi-v7a": "https://downkit.net/DownKit-32bit.apk"
+  },
+  "notes_ko": "새 디자인 · 노래 검색과 빠른 미리듣기 · 화질 선택 · 받은 파일 바로 재생",
+  "notes_en": "New design · song search with fast preview · quality picker · play files right away",
+  "force": false,
+  "date": "2026-12-22"
+}
